@@ -113,7 +113,8 @@ header {
 }
 .search-result-item:last-child { border-bottom:none; }
 .search-result-item:hover { background:var(--cream); }
-.search-result-emoji { font-size:1.8rem; }
+.search-result-image { width:40px; height:40px; object-fit:fill; border-radius:6px; }
+.search-result-image-placeholder { width:40px; height:40px; background:var(--off); border-radius:6px; }
 .search-result-info small { color:var(--lgray); font-size:.8rem; }
 
 /* Header icons */
@@ -192,7 +193,7 @@ header {
   transition:background var(--transition);
 }
 .mega-link:hover { background:var(--cream); color:var(--mid); }
-.mega-link-emoji { font-size:1.4rem; }
+.mega-link-image { width:40px; height:40px; object-fit:fill; border-radius:6px; margin-right:0.75rem; }
 .mega-link small { color:var(--lgray); font-size:.78rem; }
 
 /* ── HERO ── */
@@ -249,7 +250,7 @@ header {
 }
 .hero-card:hover { transform:translateY(-4px); }
 .hero-card:nth-child(1) { grid-row:span 2; display:flex; flex-direction:column; justify-content:center; }
-.hero-card-emoji { font-size:3rem; margin-bottom:.75rem; }
+.hero-card-image { width:80px; height:80px; object-fit:fill; border-radius:12px; margin-bottom:1rem; }
 .hero-card h3 { color:var(--white); font-size:1rem; font-weight:600; }
 .hero-card p { color:rgba(255,255,255,.6); font-size:.82rem; margin-top:.3rem; }
 
@@ -344,6 +345,8 @@ header {
 .filter-option input[type=checkbox] { accent-color:var(--mid); width:16px; height:16px; cursor:pointer; }
 .filter-option label { cursor:pointer; font-size:.9rem; flex:1; }
 .filter-count { color:var(--lgray); font-size:.8rem; }
+.filter-icon { width:20px; height:20px; object-fit:fill; border-radius:3px; margin-right:0.5rem; vertical-align:middle; }
+.filter-icon-placeholder { display:inline-block; width:20px; height:20px; background:var(--off); border-radius:3px; margin-right:0.5rem; vertical-align:middle; }
 
 /* Price slider */
 .price-range-wrap { margin-top:.5rem; }
@@ -435,7 +438,8 @@ header {
 .product-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-lg); }
 
 .card-image-wrap { position:relative; overflow:hidden; background:var(--off); aspect-ratio:1; }
-.card-emoji { font-size:5rem; display:flex; align-items:center; justify-content:center; height:100%; }
+.card-image { width:100%; height:200px; object-fit:fill; border-radius:var(--radius); }
+.card-image-placeholder { width:100%; height:200px; background:var(--off); border-radius:var(--radius); }
 .card-badges { position:absolute; top:.75rem; left:.75rem; display:flex; flex-direction:column; gap:.35rem; }
 .badge {
   display:inline-block; padding:.2rem .55rem;
@@ -546,8 +550,11 @@ header {
 .cart-item:last-child { border-bottom:none; }
 .cart-item-img {
   width:70px; height:70px; border-radius:8px;
-  background:var(--off); display:flex; align-items:center; justify-content:center;
-  font-size:2rem; flex-shrink:0;
+  object-fit:fill; flex-shrink:0;
+}
+.cart-item-img-placeholder {
+  width:70px; height:70px; border-radius:8px;
+  background:var(--off); flex-shrink:0;
 }
 .cart-item-info { flex:1; min-width:0; }
 .cart-item-name { font-weight:600; font-size:.9rem; margin-bottom:.2rem; }
@@ -627,6 +634,8 @@ header {
   display:flex; align-items:center; justify-content:center;
   font-size:8rem; padding:2rem; position:relative;
 }
+.modal-product-image { width:100%; height:100%; object-fit:fill; border-radius:20px 0 0 20px; }
+.modal-product-image-placeholder { width:100%; height:100%; background:var(--off); border-radius:20px 0 0 20px; }
 .modal-close {
   position:absolute; top:1rem; right:1rem;
   width:36px; height:36px; border-radius:50%;
@@ -766,7 +775,8 @@ header {
   cursor:pointer; transition:all var(--transition);
 }
 .rv-card:hover { transform:translateY(-3px); box-shadow:var(--shadow); }
-.rv-img { height:110px; background:var(--off); display:flex; align-items:center; justify-content:center; font-size:3rem; }
+.rv-img { height:110px; width:100%; object-fit:fill; border-radius:8px; }
+.rv-img-placeholder { height:110px; width:100%; background:var(--off); border-radius:8px; }
 .rv-info { padding:.75rem; }
 .rv-name { font-size:.82rem; font-weight:600; margin-bottom:.25rem; }
 .rv-price { font-size:.88rem; color:var(--mid); font-weight:700; }
@@ -1059,13 +1069,13 @@ footer { background:var(--charcoal); color:rgba(255,255,255,.75); padding:4rem 2
       <div class="mega-menu">
         <div class="mega-cat">
           <h4>Grow</h4>
-          <a class="mega-link" onclick="filterCat('seeds')"><span class="mega-link-emoji">🌽</span><div><div>Seeds</div><small>Corn, wheat, tomato & more</small></div></a>
-          <a class="mega-link" onclick="filterCat('fertilizers')"><span class="mega-link-emoji">🌱</span><div><div>Fertilizers</div><small>Organic & synthetic blends</small></div></a>
+          <a class="mega-link" onclick="filterCat('seeds')"><span class="mega-link-placeholder"></span><div><div>Seeds</div><small>Corn, wheat, tomato & more</small></div></a>
+          <a class="mega-link" onclick="filterCat('fertilizers')"><span class="mega-link-placeholder"></span><div><div>Fertilizers</div><small>Organic & synthetic blends</small></div></a>
         </div>
         <div class="mega-cat">
           <h4>Work</h4>
-          <a class="mega-link" onclick="filterCat('tools')"><span class="mega-link-emoji">⛏️</span><div><div>Tools</div><small>Hand tools & accessories</small></div></a>
-          <a class="mega-link" onclick="filterCat('equipment')"><span class="mega-link-emoji">💧</span><div><div>Equipment</div><small>Irrigation, pH meters & more</small></div></a>
+          <a class="mega-link" onclick="filterCat('tools')"><span class="mega-link-placeholder"></span><div><div>Tools</div><small>Hand tools & accessories</small></div></a>
+          <a class="mega-link" onclick="filterCat('equipment')"><span class="mega-link-placeholder"></span><div><div>Equipment</div><small>Irrigation, pH meters & more</small></div></a>
         </div>
       </div>
     </div>
@@ -1109,17 +1119,17 @@ footer { background:var(--charcoal); color:rgba(255,255,255,.75); padding:4rem 2
     </div>
     <div class="hero-visual">
       <div class="hero-card">
-        <div class="hero-card-emoji">🌽</div>
+        <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=80&h=80&fit=crop&crop=center" alt="Premium Seeds" class="hero-card-image">
         <h3>Premium Seeds</h3>
         <p>High-yield hybrid varieties</p>
       </div>
       <div class="hero-card">
-        <div class="hero-card-emoji">⛏️</div>
+        <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=80&h=80&fit=crop&crop=center" alt="Pro Tools" class="hero-card-image">
         <h3>Pro Tools</h3>
         <p>Built to last</p>
       </div>
       <div class="hero-card">
-        <div class="hero-card-emoji">🌱</div>
+        <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=80&h=80&fit=crop&crop=center" alt="Organic Range" class="hero-card-image">
         <h3>Organic Range</h3>
         <p>100% certified</p>
       </div>
@@ -1196,10 +1206,10 @@ footer { background:var(--charcoal); color:rgba(255,255,255,.75); padding:4rem 2
     <div class="filter-card">
       <h3>Categories</h3>
       <div class="filter-option"><input type="checkbox" id="f-all" checked onchange="applySidebarFilters()"><label for="f-all">All Products</label></div>
-      <div class="filter-option"><input type="checkbox" id="f-seeds" onchange="applySidebarFilters()"><label for="f-seeds">Seeds 🌽</label><span class="filter-count">3</span></div>
-      <div class="filter-option"><input type="checkbox" id="f-tools" onchange="applySidebarFilters()"><label for="f-tools">Tools ⛏️</label><span class="filter-count">3</span></div>
-      <div class="filter-option"><input type="checkbox" id="f-fert" onchange="applySidebarFilters()"><label for="f-fert">Fertilizers 🌱</label><span class="filter-count">3</span></div>
-      <div class="filter-option"><input type="checkbox" id="f-equip" onchange="applySidebarFilters()"><label for="f-equip">Equipment 💧</label><span class="filter-count">3</span></div>
+      <div class="filter-option"><input type="checkbox" id="f-seeds" onchange="applySidebarFilters()"><label for="f-seeds"><img src="https://imgs.search.brave.com/F-vtPct0N2gVR1pHVinaOn8xFii2tolxu8uoYuYLGYw/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9uYXRp/dmVpbmRpYW5vcmdh/bmljcy5jb20vY2Ru/L3Nob3AvZmlsZXMv/b3JnYW5pY19zZWVk/cy53ZWJwP3Y9MTc2/Nzc2MTk4NyZ3aWR0/aD0yMDAw" alt="Seeds" class="filter-icon"> Seeds</label><span class="filter-count">3</span></div>
+      <div class="filter-option"><input type="checkbox" id="f-tools" onchange="applySidebarFilters()"><label for="f-tools"><img src="https://imgs.search.brave.com/vrVUg8fMblzD-Fw6ZhT075BxO9_PX0K-fo3TEoCZ8I0/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tLm1l/ZGlhLWFtYXpvbi5j/b20vaW1hZ2VzL0kv/NzEyWXYxdHZVMEwu/anBn" alt="Tools" class="filter-icon"> Tools</label><span class="filter-count">3</span></div>
+      <div class="filter-option"><input type="checkbox" id="f-fert" onchange="applySidebarFilters()"><label for="f-fert"><img src="https://imgs.search.brave.com/6ux-qrIDMqCpwPPWI1UEOLq8EK3XQruozA-ZS7eIquk/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvMTIw/NjAyODY0Mi9waG90/by9mZXJ0aWxpemVy/cy1pbi1nYXJkZW4t/c3RvcmUtb2YtYmFy/Y2Vsb25hLmpwZz9z/PTYxMng2MTImdz0w/Jms9MjAmYz1qbkNl/cENEaVBUVmgxY05f/VEZ4dHpiZFM5elI5/R0NaUkVReFV4VUha/QTRnPQ" alt="Fertilizers" class="filter-icon"> Fertilizers</label><span class="filter-count">3</span></div>
+      <div class="filter-option"><input type="checkbox" id="f-equip" onchange="applySidebarFilters()"><label for="f-equip"><img src="https://imgs.search.brave.com/TlZKJ3asO6jO1SgZnDCsYz0eWAK-UH9KKSCeazINz1k/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvMTg1/NTY4MTMyL3Bob3Rv/L291dGRvb3Itc2hv/dC1vZi1nYXJkZW4t/ZXF1aXBtZW50Lmpw/Zz9zPTYxMng2MTIm/dz0wJms9MjAmYz1s/YlZyazVuMFFLdHRn/M28tZE9iYUJSSEFQ/T1hkYUZDcjRXOHpG/T25TdC1nPQ" alt="Equipment" class="filter-icon"> Equipment</label><span class="filter-count">3</span></div>
     </div>
 
     <!-- Price -->
@@ -1517,18 +1527,18 @@ footer { background:var(--charcoal); color:rgba(255,255,255,.75); padding:4rem 2
 // DATA
 // ══════════════════════════════════════════════
 const products = [
-  {id:1,name:"Premium Corn Seeds",price:29.99,orig:39.99,cat:"seeds",emoji:"🌽",rating:4.5,reviews:128,badges:["sale","best"],desc:"High-yield hybrid corn seeds engineered for maximum productivity. Resistant to common pests and diseases. Perfect for commercial farmers seeking reliable harvests.",reviewList:[{user:"Farmer Ravi",r:5,txt:"Doubled my yield this season!"},{ user:"AgriPro",r:4,txt:"Excellent pest resistance."}]},
-  {id:2,name:"Organic Tomato Seeds",price:12.99,orig:15.99,cat:"seeds",emoji:"🍅",rating:4.8,reviews:95,badges:["org","new"],desc:"Heirloom organic tomato seeds grown without synthetic chemicals. Produce juicy, flavorful tomatoes rich in nutrients.",reviewList:[{user:"GreenThumb",r:5,txt:"Amazing harvest this year!"}]},
-  {id:3,name:"Garden Hoe Pro",price:24.99,orig:29.99,cat:"tools",emoji:"⛏️",rating:4.2,reviews:67,badges:["sale"],desc:"Heavy-duty steel garden hoe with ergonomic handle. Rust-resistant coating for years of reliable work.",reviewList:[{user:"ToolMaster",r:4,txt:"Very durable!"}]},
-  {id:4,name:"Bypass Pruning Shears",price:18.99,orig:22.99,cat:"tools",emoji:"✂️",rating:4.6,reviews:89,badges:["best"],desc:"Professional-grade bypass pruning shears with razor-sharp blades. Comfortable non-slip grip with locking mechanism.",reviewList:[{user:"PlantCare",r:5,txt:"Sharp and precise."}]},
-  {id:5,name:"NPK 10-10-10 Fertilizer",price:34.99,orig:39.99,cat:"fertilizers",emoji:"🌱",rating:4.3,reviews:156,badges:["sale"],desc:"Balanced NPK fertilizer providing essential nutrients. Contains nitrogen for leafy growth, phosphorus for roots, potassium for health.",reviewList:[{user:"LawnCare",r:4,txt:"Works great for all plants."}]},
-  {id:6,name:"Premium Organic Compost",price:19.99,orig:24.99,cat:"fertilizers",emoji:"🍂",rating:4.7,reviews:203,badges:["org","best"],desc:"Rich organic compost from decomposed plant materials. Improves water retention and promotes microbial activity.",reviewList:[{user:"OrganicFarmer",r:5,txt:"Best compost I've used!"}]},
-  {id:7,name:"Smart Irrigation Sprinkler",price:89.99,orig:109.99,cat:"equipment",emoji:"💧",rating:4.4,reviews:78,badges:["new"],desc:"Efficient oscillating sprinkler covering 3,600 sq ft. Adjustable spray patterns with timer-compatible design.",reviewList:[{user:"WaterMaster",r:4,txt:"Covers my entire field."}]},
-  {id:8,name:"Digital Soil pH Tester",price:15.99,orig:19.99,cat:"equipment",emoji:"📏",rating:4.1,reviews:112,badges:["sale"],desc:"Digital pH meter with LCD display. Measures 0–14 pH with high precision. Includes calibration solution.",reviewList:[{user:"SoilTech",r:4,txt:"Very accurate readings."}]},
-  {id:9,name:"Winter Wheat Seeds",price:22.99,orig:27.99,cat:"seeds",emoji:"🌾",rating:4.5,reviews:134,badges:["best"],desc:"Premium winter wheat selected for high yield and disease resistance. Thrives in varied climates.",reviewList:[{user:"WheatFarmer",r:5,txt:"Excellent yield!"}]},
-  {id:10,name:"Premium Garden Gloves",price:9.99,orig:12.99,cat:"tools",emoji:"🧤",rating:4.3,reviews:145,badges:["sale"],desc:"Leather garden gloves with reinforced palms. Breathable with adjustable wrist closure for comfort.",reviewList:[{user:"GloveUser",r:4,txt:"Comfortable and tough."}]},
-  {id:11,name:"Pro Spray Bottle 5L",price:14.99,orig:17.99,cat:"equipment",emoji:"🧴",rating:4.2,reviews:98,badges:[],desc:"Professional polyethylene spray bottle with adjustable nozzle. Chemical-resistant for pesticides and fertilizers.",reviewList:[{user:"SprayPro",r:4,txt:"Great adjustable nozzle."}]},
-  {id:12,name:"Bone Meal Fertilizer",price:16.99,orig:19.99,cat:"fertilizers",emoji:"🦴",rating:4.6,reviews:87,badges:["org"],desc:"Natural bone meal rich in phosphorus and calcium. Slow-release formula ideal for bulbs and roses.",reviewList:[{user:"FlowerFarmer",r:5,txt:"My roses are thriving!"}]}
+  {id:1,name:"Premium Corn Seeds",price:29.99,orig:39.99,cat:"seeds",image:"https://imgs.search.brave.com/dccSgmHtdZ8NOWPBHm-El946yUArM4hFRHfHa3Xt3DU/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/cGFya3NlZWQuY29t/L2Nkbi9zaG9wL2Zp/bGVzLzUzMTE4LVBL/LVAxLmpwZz92PTE3/NjQwNzc2Mjcmd2lk/dGg9NTMz",rating:4.5,reviews:128,badges:["sale","best"],desc:"High-yield hybrid corn seeds engineered for maximum productivity. Resistant to common pests and diseases. Perfect for commercial farmers seeking reliable harvests.",reviewList:[{user:"Farmer Ravi",r:5,txt:"Doubled my yield this season!"},{ user:"AgriPro",r:4,txt:"Excellent pest resistance."}]},
+  {id:2,name:"Organic Tomato Seeds",price:12.99,orig:15.99,cat:"seeds",image:"https://imgs.search.brave.com/9eR3ynEpoIDTfDcphpjWDsApD_xXBWRxEfTB47Olyjk/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly81Lmlt/aW1nLmNvbS9kYXRh/NS9TRUxMRVIvRGVm/YXVsdC8yMDIyLzEw/L1hRL1NSL1dRLzEx/NjYwNTgyL3RvbWF0/by1zZWVkcy01MDB4/NTAwLmpwZw",rating:4.8,reviews:95,badges:["org","new"],desc:"Heirloom organic tomato seeds grown without synthetic chemicals. Produce juicy, flavorful tomatoes rich in nutrients.",reviewList:[{user:"GreenThumb",r:5,txt:"Amazing harvest this year!"}]},
+  {id:3,name:"Garden Hoe Pro",price:24.99,orig:29.99,cat:"tools",image:"https://imgs.search.brave.com/vz9jGq0t7QbL_rkTcdtvDPts0xqX8m0YLYOPAYcWfqM/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9nYXJk/ZW4taG9lLTEzNzUz/ODA0LmpwZw",rating:4.2,reviews:67,badges:["sale"],desc:"Heavy-duty steel garden hoe with ergonomic handle. Rust-resistant coating for years of reliable work.",reviewList:[{user:"ToolMaster",r:4,txt:"Very durable!"}]},
+  {id:4,name:"Bypass Pruning Shears",price:18.99,orig:22.99,cat:"tools",image:"https://imgs.search.brave.com/opXHTqlLu7YokqBlRcC7WnkBuGvZ69Pm8XdO0qD8pk0/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMtbmEuc3NsLWlt/YWdlcy1hbWF6b24u/Y29tL2ltYWdlcy9J/LzcxZ2wtYXN6bU5M/LmpwZw",rating:4.6,reviews:89,badges:["best"],desc:"Professional-grade bypass pruning shears with razor-sharp blades. Comfortable non-slip grip with locking mechanism.",reviewList:[{user:"PlantCare",r:5,txt:"Sharp and precise."}]},
+  {id:5,name:"NPK 10-10-10 Fertilizer",price:34.99,orig:39.99,cat:"fertilizers",image:"https://imgs.search.brave.com/v-0Uyng8keSV7mjYROjkLaf-MqRgvIrO4JPGcyiifGc/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9lcndv/bi5pbi93cC1jb250/ZW50L3VwbG9hZHMv/MjAyMi8wOC9Fcndv/bl9OUEtfMTAtMTAt/MTBfUGxhbnRzX0Zl/cnRpbGl6ZXJfRnJv/bV9TYW5zYXJfR3Jl/ZW4tMi53ZWJw",rating:4.3,reviews:156,badges:["sale"],desc:"Balanced NPK fertilizer providing essential nutrients. Contains nitrogen for leafy growth, phosphorus for roots, potassium for health.",reviewList:[{user:"LawnCare",r:4,txt:"Works great for all plants."}]},
+  {id:6,name:"Premium Organic Compost",price:19.99,orig:24.99,cat:"fertilizers",image:"https://imgs.search.brave.com/6P4IG6bYiklmhiI8q7w-7D5-2VqlRVlORNmOjgVNrBE/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9iYWNr/dG90aGVyb290cy5j/b20vY2RuL3Nob3Av/ZmlsZXMvMDQtQlRU/Ui1QcmVtaXVtLUNv/bXBvc3QtMUNGLUlu/Zm9ncmFwaGljLUlu/Z3JlZGllbnRzLTI1/MDQwOC1zUkdCLTEw/ODB4MTA4MF8xZmYw/ZDNlMC0yZDcwLTRh/MzItYTlmZi02ODdh/OWY0Y2Y0ODIuanBn/P3Y9MTc2NDgwMDEz/OCZ3aWR0aD0yMDQ4",rating:4.7,reviews:203,badges:["org","best"],desc:"Rich organic compost from decomposed plant materials. Improves water retention and promotes microbial activity.",reviewList:[{user:"OrganicFarmer",r:5,txt:"Best compost I've used!"}]},
+  {id:7,name:"Smart Irrigation Sprinkler",price:89.99,orig:109.99,cat:"equipment",image:"https://imgs.search.brave.com/2iCNVkZFcQwVpBBMJ_YIQOSdgMasswcSm4XDMboTjJg/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudmVjdGVlenku/Y29tL3N5c3RlbS9y/ZXNvdXJjZXMvdGh1/bWJuYWlscy8wNTUv/MjAxLzk5OC9zbWFs/bC9zbWFydC1nYXJk/ZW4tc3ByaW5rbGVy/LWluLWx1c2gtZ3Jl/ZW4tbGF3bi13aXRo/LWF1dG9tYXRlZC1p/cnJpZ2F0aW9uLXN5/c3RlbS1pbi1zdW1t/ZXItcGhvdG8uanBl/Zw",rating:4.4,reviews:78,badges:["new"],desc:"Efficient oscillating sprinkler covering 3,600 sq ft. Adjustable spray patterns with timer-compatible design.",reviewList:[{user:"WaterMaster",r:4,txt:"Covers my entire field."}]},
+  {id:8,name:"Digital Soil pH Tester",price:15.99,orig:19.99,cat:"equipment",image:"https://imgs.search.brave.com/cyGWy8YnKT6EiSpDqDcmFnFBDDgrN6hovZrgTHnFM5c/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/cGxhbnRjYXJldG9v/bHMuY29tL3dwLWNv/bnRlbnQvdXBsb2Fk/cy8yMDI0LzA5L011/bHRpX0Z1bmN0aW9u/X1NvaWxfVGVzdGVy/X1lZLTEwODhsaWdo/dF9waF9FQ190ZW1w/ZXJhdHVyZV9tb2lz/dHVyZV9mZXJ0aWxp/dHlfaHVtaWRpdHlf/c2FsdF9QbGFudENh/cmVUb29sczExLTYw/MHg2MDAud2VicA",rating:4.1,reviews:112,badges:["sale"],desc:"Digital pH meter with LCD display. Measures 0–14 pH with high precision. Includes calibration solution.",reviewList:[{user:"SoilTech",r:4,txt:"Very accurate readings."}]},
+  {id:9,name:"Winter Wheat Seeds",price:22.99,orig:27.99,cat:"seeds",image:"https://imgs.search.brave.com/dx8UGj12U5DnxpRYvcAqiVVjfVdMuGtrmp4PfApvI5Y/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/dWZzZWVkcy5jb20v/ZHcvaW1hZ2UvdjIv/QkZLVl9QUkQvb24v/ZGVtYW5kd2FyZS5z/dGF0aWMvLS9TaXRl/cy1tYXN0ZXItdXJi/YW5mYXJtZXIvZGVm/YXVsdC9kdzUyYTM2/YjMyL2ltYWdlcy9w/cm9kdWN0cy9XaW50/ZXItV2hlYXQtU2Vl/ZHMuanBnP3N3PTQ1/MCZzaD00NTA",rating:4.5,reviews:134,badges:["best"],desc:"Premium winter wheat selected for high yield and disease resistance. Thrives in varied climates.",reviewList:[{user:"WheatFarmer",r:5,txt:"Excellent yield!"}]},
+  {id:10,name:"Premium Garden Gloves",price:9.99,orig:12.99,cat:"tools",image:"https://imgs.search.brave.com/GKR5OwvzB6eSP64nhd8gz1OSzoDapSdnxA4ZBhDXYd0/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/aW4tZXhjZXNzLmNv/bS9jZG4vc2hvcC9m/aWxlcy82TjZBNDY0/Mi5qcGc_dj0xNjk1/OTE0NDUzJndpZHRo/PTI1MDA",rating:4.3,reviews:145,badges:["sale"],desc:"Leather garden gloves with reinforced palms. Breathable with adjustable wrist closure for comfort.",reviewList:[{user:"GloveUser",r:4,txt:"Comfortable and tough."}]},
+  {id:11,name:"Pro Spray Bottle 5L",price:14.99,orig:17.99,cat:"equipment",image:"https://imgs.search.brave.com/z060QNJb3MAmXEo_Ceczc1wcNHlYX41a4-u-YBrZ_KE/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tLm1l/ZGlhLWFtYXpvbi5j/b20vaW1hZ2VzL0kv/NjErUHdOMWdWTEwu/anBn",rating:4.2,reviews:98,badges:[],desc:"Professional polyethylene spray bottle with adjustable nozzle. Chemical-resistant for pesticides and fertilizers.",reviewList:[{user:"SprayPro",r:4,txt:"Great adjustable nozzle."}]},
+  {id:12,name:"Bone Meal Fertilizer",price:16.99,orig:19.99,cat:"fertilizers",image:"https://imgs.search.brave.com/puPq-nLVBySFcNT914Wra7-5Nnlw-h5F0dMESxzli7Q/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/dWdhb28uY29tL2Nk/bi9zaG9wL2ZpbGVz/LzNfNGY3MWZkYWQt/ZTQxNC00OTExLThh/MzUtOGZmMGU4Mjg2/ZTFjLmpwZz92PTE3/NDc3MTkyODgmd2lk/dGg9Mzg0MA",rating:4.6,reviews:87,badges:["org"],desc:"Natural bone meal rich in phosphorus and calcium. Slow-release formula ideal for bulbs and roses.",reviewList:[{user:"FlowerFarmer",r:5,txt:"My roses are thriving!"}]}
 ];
 
 const COUPONS = {
@@ -1636,7 +1646,7 @@ function setupSearch() {
     if(!searchQuery) { dropdown.classList.remove('open'); renderProducts(); return; }
     const matches = products.filter(p => p.name.toLowerCase().includes(searchQuery) || p.cat.toLowerCase().includes(searchQuery));
     if(!matches.length) { dropdown.innerHTML='<div style="padding:1rem;color:var(--lgray);font-size:.88rem;text-align:center">No results found</div>'; }
-    else { dropdown.innerHTML = matches.slice(0,6).map(p=>`<div class="search-result-item" onclick="quickView(${p.id})"><span class="search-result-emoji">${p.emoji}</span><div class="search-result-info"><div>${p.name}</div><small>$${p.price.toFixed(2)} · ${p.cat}</small></div></div>`).join(''); }
+    else { dropdown.innerHTML = matches.slice(0,6).map(p=>{const img = p.image ? `<img src="${p.image}" alt="${p.name}" class="search-result-image">` : `<div class="search-result-image-placeholder"></div>`; return `<div class="search-result-item" onclick="quickView(${p.id})">${img}<div class="search-result-info"><div>${p.name}</div><small>$${p.price.toFixed(2)} · ${p.cat}</small></div></div>`; }).join(''); }
     dropdown.classList.add('open');
     renderProducts();
   });
@@ -1731,9 +1741,10 @@ function productCardHTML(p) {
   const wishlisted=wishlist.some(w=>w.id===p.id);
   const comparing=compareList.includes(p.id);
   const badgeHTML=p.badges.map(b=>`<span class="badge badge-${b}">${b==='sale'?`-${disc}%`:b==='new'?'New':b==='best'?'Bestseller':'Organic'}</span>`).join('');
+  const imageHtml = p.image ? `<img src="${p.image}" alt="${p.name}" class="card-image">` : `<div class="card-image-placeholder"></div>`;
   return `<div class="product-card" onclick="">
     <div class="card-image-wrap">
-      <div class="card-emoji">${p.emoji}</div>
+      ${imageHtml}
       <div class="card-badges">${badgeHTML}</div>
       <div class="card-actions">
         <button class="card-action-btn ${wishlisted?'wishlisted':''}" onclick="event.stopPropagation();toggleWishlist(${p.id})" title="Wishlist">${wishlisted?'❤️':'🤍'}</button>
@@ -1814,8 +1825,9 @@ function renderRecentlyViewed() {
   const wrap=document.getElementById('rv-scroll');
   wrap.innerHTML=recentlyViewed.map(id=>{
     const p=products.find(x=>x.id===id);
+    const img = p.image ? `<img src="${p.image}" alt="${p.name}" class="rv-img">` : `<div class="rv-img-placeholder"></div>`;
     return `<div class="rv-card" onclick="quickView(${p.id})">
-      <div class="rv-img">${p.emoji}</div>
+      ${img}
       <div class="rv-info"><div class="rv-name">${p.name}</div><div class="rv-price">$${p.price.toFixed(2)}</div></div>
     </div>`;
   }).join('');
@@ -1829,7 +1841,8 @@ function quickView(id) {
   trackRecentlyViewed(id);
   const disc=Math.round((1-p.price/p.orig)*100);
   const wishlisted=wishlist.some(w=>w.id===id);
-  document.getElementById('qv-img').innerHTML=p.emoji;
+  const imgHtml = p.image ? `<img src="${p.image}" alt="${p.name}" class="modal-product-image">` : `<div class="modal-product-image-placeholder"></div>`;
+  document.getElementById('qv-img').innerHTML=imgHtml;
   document.getElementById('qv-info').innerHTML=`
     <div class="modal-cat">${p.cat}</div>
     <div class="modal-name">${p.name}</div>
@@ -1882,7 +1895,7 @@ function addToCart(id, silent=false) {
   const p=products.find(x=>x.id===id);
   const ex=cart.find(c=>c.id===id);
   if(ex) ex.qty++;
-  else cart.push({id:p.id,name:p.name,price:p.price,emoji:p.emoji,cat:p.cat,qty:1});
+  else cart.push({id:p.id,name:p.name,price:p.price,image:p.image,cat:p.cat,qty:1});
   saveCart();
   if(!silent) toast(`${p.emoji} ${p.name} added to cart!`,'success');
   renderCartDrawer();
@@ -1902,8 +1915,8 @@ function renderCartDrawer(){
   const wrap=document.getElementById('cart-items-list');
   if(!cart.length){wrap.innerHTML=`<div class="cart-empty"><div class="cart-empty-emoji">🛒</div><h3>Your cart is empty</h3><p>Add some products to get started!</p></div>`;document.getElementById('coupon-section').style.display='none';}
   else {
-    wrap.innerHTML=cart.map(item=>`<div class="cart-item">
-      <div class="cart-item-img">${item.emoji}</div>
+    wrap.innerHTML=cart.map(item=>{const img = item.image ? `<img src="${item.image}" alt="${item.name}" class="cart-item-img">` : `<div class="cart-item-img-placeholder"></div>`; return `<div class="cart-item">
+      ${img}
       <div class="cart-item-info">
         <div class="cart-item-name">${item.name}</div>
         <div class="cart-item-cat">${item.cat}</div>
@@ -1917,7 +1930,7 @@ function renderCartDrawer(){
         <span class="cart-item-price">$${(item.price*item.qty).toFixed(2)}</span>
         <button class="cart-item-remove" onclick="removeFromCart(${item.id})">🗑 Remove</button>
       </div>
-    </div>`).join('');
+    </div>`;}).join('');
     document.getElementById('coupon-section').style.display='block';
   }
   const sub=cart.reduce((s,c)=>s+c.price*c.qty,0);
@@ -1961,7 +1974,7 @@ function toggleWishlist(id, fromModal=false) {
   const p=products.find(x=>x.id===id);
   const ex=wishlist.findIndex(w=>w.id===id);
   if(ex>-1){wishlist.splice(ex,1);toast(`Removed from wishlist`,'info');}
-  else{wishlist.push({id:p.id,name:p.name,price:p.price,emoji:p.emoji});toast(`${p.emoji} Added to wishlist!`,'success');}
+  else{wishlist.push({id:p.id,name:p.name,price:p.price,image:p.image});toast(`❤️ Added to wishlist!`,'success');}
   localStorage.setItem('agri_wish',JSON.stringify(wishlist));
   updateWishBadge();
   renderProducts();
@@ -1971,14 +1984,14 @@ function updateWishBadge(){document.getElementById('wish-count').textContent=wis
 function renderWishlistDrawer(){
   const wrap=document.getElementById('wishlist-items-list');
   if(!wishlist.length){wrap.innerHTML=`<div class="cart-empty"><div class="cart-empty-emoji">❤️</div><h3>Wishlist is empty</h3><p>Save products you love!</p></div>`;return;}
-  wrap.innerHTML=wishlist.map(item=>`<div class="cart-item">
-    <div class="cart-item-img">${item.emoji}</div>
+  wrap.innerHTML=wishlist.map(item=>{const img = item.image ? `<img src="${item.image}" alt="${item.name}" class="cart-item-img">` : `<div class="cart-item-img-placeholder"></div>`; return `<div class="cart-item">
+    ${img}
     <div class="cart-item-info"><div class="cart-item-name">${item.name}</div><div class="cart-item-price">$${item.price.toFixed(2)}</div></div>
     <div class="item-right">
       <button class="card-add-btn" style="font-size:.8rem;padding:.4rem .8rem;margin-bottom:.4rem" onclick="addToCart(${item.id})">Add to Cart</button>
       <button class="cart-item-remove" onclick="removeWish(${item.id})">Remove</button>
     </div>
-  </div>`).join('');
+  </div>`;}).join('');
 }
 function removeWish(id){wishlist=wishlist.filter(w=>w.id!==id);localStorage.setItem('agri_wish',JSON.stringify(wishlist));updateWishBadge();renderWishlistDrawer();renderProducts();}
 
